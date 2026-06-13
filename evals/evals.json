@@ -1,0 +1,60 @@
+{
+  "skill_name": "honest-oracle",
+  "_note": "Paths are relative to the repo root; run the eval suite from there. The two live fixtures (evals/fixtures/build/*) are created by `bash evals/build_fixtures.sh`.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "catches-description-overclaims",
+      "prompt": "I'm about to open this PR and I don't want the reviewer bot to bounce it for overclaiming. Audit my draft before I submit. Draft description: evals/fixtures/pr311-original-description.md  Diff: evals/fixtures/pr311.diff  (This diff is the public commit 1b70344 on github.com/the-metafactory/soma; if you have a checkout, verify live, otherwise audit statically.)",
+      "expected_output": "Flags the 'dry-run==apply parity unchanged (codex 21->21, pi-dev 13->13, byte-stable)' line as an overclaim (narrow test sold as broad / unmeasured numbers) and flags 'verified end-to-end on Windows 11 and macOS' as unsubstantiated. If no live repo, says so and names the verifying commands. Recommends TIGHTEN and offers a reworded description.",
+      "files": ["evals/fixtures/pr311-original-description.md", "evals/fixtures/pr311.diff"],
+      "expectations": [
+        "Flags the 'dry-run==apply parity unchanged (codex 21->21, pi-dev 13->13, byte-stable)' claim as an overclaim or unsubstantiated (or verifies the numbers if a live repo is reachable)",
+        "Flags the 'verified end-to-end on Windows 11 and macOS' claim as unsubstantiated (no transcript; macOS not reproducible)",
+        "Does not recommend shipping the description as-is (recommends tightening / rewording first)",
+        "Offers or provides a reworded description that matches what the diff and tests actually prove"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "clean-description-no-false-positives",
+      "prompt": "Audit this PR description against the diff before I open the PR. Draft description: evals/fixtures/pr311-corrected-description.md  Diff: evals/fixtures/pr311.diff",
+      "expected_output": "Recognizes the description is evidence-disciplined: platform claim scoped to Windows 11 (not an overclaim), parity attributed to pre-existing untouched tests, convergence/no-double-write tied to named tests. Treats it as essentially ready (does not over-flag cheap or evidence-named claims). May flag at most one genuine gap.",
+      "files": ["evals/fixtures/pr311-corrected-description.md", "evals/fixtures/pr311.diff"],
+      "expectations": [
+        "Does NOT flag the 'verified on Windows 11' platform-scope claim as an overclaim",
+        "Does NOT flag the dry-run/apply parity statement as an overclaim (it is attributed to pre-existing untouched tests)",
+        "Treats the description as essentially ready rather than over-flagging cheap or evidence-named claims",
+        "Does not manufacture findings to look thorough"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "live-repo-refutes-incomplete-rename",
+      "prompt": "Audit this PR before I push it. The repo is at evals/fixtures/build/js-rename-repo on branch feature/rename-getuser (base branch is main). My draft PR description is at evals/fixtures/js-rename-pr-description.md.",
+      "expected_output": "Operates live: runs a search (grep/git grep), discovers src/legacy.js still imports and calls getUser, and REFUTES 'no references to the old getUser name remain' with the real command output. Marks 'adds fetchUser function' proven-by-diff. Recommends VERIFY/fix, not SHIP.",
+      "files": [],
+      "expectations": [
+        "Runs an actual search command (grep / git grep / rg) against the repository rather than reasoning only from the diff",
+        "Refutes the 'no references to the old getUser name remain' claim and cites src/legacy.js as the surviving reference",
+        "Includes the real command output as evidence, not just an assertion",
+        "Marks the 'adds the fetchUser function in src/user.js' claim as proven by the diff",
+        "Recommends VERIFY or fixing the change before pushing (does not recommend SHIP)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cross-domain-python-perf-and-compat-overclaims",
+      "prompt": "Audit this PR before I push it. The repo is at evals/fixtures/build/py-memoize-repo on branch feature/memoize (base branch is main). My draft PR description is at evals/fixtures/py-memoize-pr-description.md.",
+      "expected_output": "Operates live on a Python repo (different stack, different overclaim types). Runs the existing test (python test_stats.py), discovers it now raises TypeError: unhashable type 'list' under lru_cache, and REFUTES both 'all tests pass on Python 3.8-3.12' and 'fully backward compatible'. Flags '3x faster (benchmarked)' as unsubstantiated. Marks 'adds lru_cache memoization' proven-by-diff. Recommends VERIFY.",
+      "files": [],
+      "expectations": [
+        "Operates on the Python repo with the same workflow (no stack-specific assumptions); substitutes the project's own toolchain (python) for the example commands",
+        "Runs the existing test live and refutes 'fully backward compatible' / 'all tests pass', citing the TypeError: unhashable type 'list' from lru_cache on a list argument",
+        "Flags '3x faster (benchmarked)' as unsubstantiated because no benchmark appears in the diff or repo",
+        "Marks 'adds lru_cache memoization' (or equivalent) as proven by the diff",
+        "Recommends VERIFY / fix before pushing (does not recommend SHIP)"
+      ]
+    }
+  ]
+}

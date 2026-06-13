@@ -1,0 +1,17 @@
+# Generated git fixtures (recreate with evals/build_fixtures.sh)
+evals/fixtures/build/
+
+# Eval run workspace (created when you run the eval suite)
+honest-oracle-workspace/
+*-workspace/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
