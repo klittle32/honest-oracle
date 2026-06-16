@@ -111,6 +111,12 @@ own. Honest Oracle's lift is the disciplined claim-by-claim pass that catches th
 overclaims — unmeasured numbers, a narrow test sold as a broad contract, an unscoped platform claim —
 plus the rewrite that makes the description match the evidence.
 
+## Acknowledgements
+
+Inspired by [the metafactory](https://github.com/the-metafactory) — their reviewer bot caught the
+overclaims in my very first PR's description, and that feedback is the whole reason this skill exists.
+Thanks for the nudge.
+
 ## License
 
 [MIT](LICENSE). Built with [Claude Code](https://claude.com/claude-code). Contributions and new eval
