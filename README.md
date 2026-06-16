@@ -15,8 +15,10 @@ The claim might even be **true** — but if it isn't checkable from the artifact
 tell honest evidence from confident assertion, and bounces it. That costs a review round-trip and
 chips away at your credibility as a contributor.
 
-Honest Oracle is that reviewer, run **before you submit**. It's a [skill](#install) for
-[Claude Code](https://claude.com/claude-code) and the Claude Agent SDK.
+Honest Oracle is that reviewer, run **before you submit**. It's a single-folder
+[skill](#install) — nothing in it is harness-specific, so it works in any agent that loads
+skills from a directory and can run shell commands (Claude Code, the Claude Agent SDK, pi,
+Codex, Letta, or any comparable harness).
 
 ## What it does
 
@@ -31,7 +33,7 @@ Given your draft PR description (and commit messages) plus the diff, it:
 4. **Flags the rest** with the exact command, log, or reword that would settle each.
 5. **Offers a rewritten description** so every line is provable or correctly scoped.
 
-It reviews **claims, not code quality** — for bug hunting use a code reviewer like `/code-review`.
+It reviews **claims, not code quality** — for bug hunting use a dedicated code reviewer.
 Staying in that lane is what makes the verdict trustworthy.
 
 ## Why it's different from CodeRabbit / PR-Agent / Sage
@@ -42,9 +44,13 @@ working tree instead of flagging them for someone else to check.
 
 ## Install
 
-It's a single-folder skill. Drop it where your agent looks for skills:
+It's a single-folder skill. Drop it wherever your agent harness looks for skills:
 
-**Claude Code**
+```bash
+git clone https://github.com/klittle32/honest-oracle <your-skills-dir>/honest-oracle
+```
+
+For example, Claude Code and the Claude Agent SDK look in `~/.claude/skills/`:
 ```bash
 git clone https://github.com/klittle32/honest-oracle ~/.claude/skills/honest-oracle
 ```
@@ -53,7 +59,7 @@ phrases like *"review my PR"*, *"check my PR description"*, *"any overclaims?"*,
 ready?"*, or just *"honest oracle"* — and proactively before `gh pr create` / `gh pr edit`.
 
 Prefer not to clone the eval suite into your skills dir? Copy just `SKILL.md` into
-`~/.claude/skills/honest-oracle/SKILL.md`.
+`<your-skills-dir>/honest-oracle/SKILL.md`.
 
 ## Use it
 

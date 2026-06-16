@@ -11,8 +11,8 @@ description: >-
   running them, and flags the rest as unsubstantiated with the exact command or
   reword that would fix them. This is the gate that catches the description-vs-diff
   overclaims that automated PR reviewers (Sage/CodeRabbit/PR-Agent) and sharp human
-  reviewers reject. It reviews CLAIMS, not code quality — for bug-hunting use
-  /code-review instead.
+  reviewers reject. It reviews CLAIMS, not code quality — for bug-hunting use a
+  dedicated code reviewer instead.
 ---
 
 # Honest Oracle
@@ -36,7 +36,7 @@ description. Trigger eagerly — undercaught overclaims cost a review round-trip
 contributor credibility.
 
 Do **not** use this as a code reviewer. It does not hunt for bugs, style issues, or design
-problems — that's `/code-review`. If you happen to notice a real bug while auditing claims,
+problems — that's the job of a dedicated code reviewer. If you happen to notice a real bug while auditing claims,
 mention it in one line and move on; don't pivot into a code review. Staying in your lane is
 what makes the verdict trustworthy.
 
